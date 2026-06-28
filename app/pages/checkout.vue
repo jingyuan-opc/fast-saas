@@ -358,7 +358,7 @@ const checkPaymentStatus = async (): Promise<PaymentStatusResponse | null> => {
 const startPolling = () => {
   // Poll every 3 seconds
   pollingInterval = setInterval(async () => {
-    // TODO: Implement payment status check
+ 
     // For now, just log
     const status = await checkPaymentStatus()
     if (status?.status !== 'pending') {
