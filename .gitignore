@@ -1,0 +1,32 @@
+# Nuxt dev/build outputs
+.output
+.data
+.nuxt
+.nitro
+.cache
+.codebuddy
+.trae
+.vscode
+dist
+drizzle
+drizzle/
+.drizzle
+# Node dependencies
+node_modules
+temp
+# Logs
+logs
+*.log
+
+# Misc
+.DS_Store
+.fleet
+.idea
+
+# Local env files
+.env
+.env.*
+!.env.example
+
+pnpm-lock.yaml
+nohup.out

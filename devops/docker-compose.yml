@@ -1,0 +1,39 @@
+services:
+  mysql:
+    container_name: mysql
+    image: mysql:8.0
+    ports:
+      - "3306:3306"
+    restart: always
+    network_mode: host
+    environment:
+    #自定义MySQL的root密码
+      MYSQL_ROOT_PASSWORD: 'root@2025fastsaas'
+      TZ: Asia/Shanghai
+    volumes:
+      - "/var/mysql/data:/var/lib/mysql:rw"
+      - "/var/lib/mysql:/var/run/mysqld"
+      - "/etc/mysql/conf.d:/etc/mysql/conf.d"
+
+  redis:
+    image: redis
+    container_name: redis
+    restart: always
+    environment:
+      - TZ=Asia/Shanghai
+    ports:
+      - "6379:6379"
+    network_mode: host      
+
+  nginx:
+    image: nginx:1.26.3
+    container_name: nginx
+    restart: always
+    network_mode: host
+    volumes:
+      - /usr/local/fast-saas/devops/nginx/nginx.conf:/etc/nginx/nginx.conf:rw
+      - /var/logs/nginx:/var/log/nginx
+      - /usr/local/nginx-key/:/usr/local/nginx-key:ro
+      - /usr/local/fast-saas/.output/:/usr/local/fast-saas/.output
+
+  
